@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مامان بابای پناه | فضای مشترک ما</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <link rel="stylesheet" href="./index.css">
+</head>
+<body>
+  <div class="sparkle-field" aria-hidden="true"></div>
+  <div class="floating-stars-layer" id="floatingStarsLayer" aria-hidden="true"></div>
+
+  <div class="celebration-banner" id="celebrationBanner" role="status" aria-live="polite">
+    <div class="celebration-inner">
+      <div>
+        <strong id="monthlyAnniversaryTitle">ماهگردمون مبارک</strong>
+        <p class="muted" id="monthlyAnniversarySub">یک ماه دیگه به خاطره‌هامون اضافه شد.</p>
+      </div>
+      <button type="button" class="small-btn" id="resetPreviewCelebrationBtn" style="display:none">بستن پیش‌نمایش</button>
+    </div>
+  </div>
+
+  <!-- صفحه ورود -->
+  <div class="login-screen" id="loginScreen">
+    <form class="login-card" id="loginForm">
+      <div class="login-badge">فضای مشترک مامان بابای پناه</div>
+      <h1>مامان بابای پناه</h1>
+      <p class="muted">اینجا می‌تونیم چیزهایی رو که می‌خوایم با هم نگه داریم ثبت کنیم.</p>
+      <div>
+        <label class="field-label" for="loginUserSelect">الان کی داره وارد می‌شه؟</label>
+        <select id="loginUserSelect">
+          <option value="نیایش">نیایش</option>
+          <option value="آرتین">آرتین</option>
+        </select>
+      </div>
+      <button type="submit" class="primary-btn full-btn">ورود به فضای مشترک</button>
+    </form>
+  </div>
+
+  <div class="app-shell">
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+    <aside class="sidebar" id="sidebar" aria-label="منوی اصلی">
+      <div class="sidebar-top">
+        <div class="brand-lockup">
+          <div class="brand-mark"><i data-lucide="sparkles"></i></div>
+          <div>
+            <div class="brand-name">مامان بابای پناه</div>
+            <div class="brand-sub">فضای مشترک</div>
+          </div>
+        </div>
+        <button type="button" class="icon-btn mobile-only" id="closeDrawerBtn" aria-label="بستن منو">&times;</button>
+      </div>
+
+      <nav class="nav-list">
+        <button type="button" class="nav-item active" data-page="home"><i data-lucide="home"></i><span>خانه</span></button>
+        <button type="button" class="nav-item" data-page="kooman"><i data-lucide="clapperboard"></i><span>فیلم‌های جمعه</span></button>
+        <button type="button" class="nav-item" data-page="memories"><i data-lucide="camera"></i><span>خاطره‌ها</span></button>
+        <button type="button" class="nav-item" data-page="story"><i data-lucide="git-branch"></i><span>خط زمانی</span></button>
+        <button type="button" class="nav-item" data-page="firsts"><i data-lucide="star"></i><span>اولین‌ها</span></button>
+        <button type="button" class="nav-item" data-page="moodalbum"><i data-lucide="aperture"></i><span>حال‌وهوای ما</span></button>
+        <button type="button" class="nav-item" data-page="childhood"><i data-lucide="baby"></i><span>عکس‌های کودکی</span></button>
+        <button type="button" class="nav-item" data-page="letters"><i data-lucide="mail"></i><span>نامه‌ها</span></button>
+        <button type="button" class="nav-item" data-page="openwhen"><i data-lucide="inbox"></i><span>برای وقت‌های مختلف</span></button>
+        <button type="button" class="nav-item" data-page="capsule"><i data-lucide="hourglass"></i><span>کپسول زمان</span></button>
+        <button type="button" class="nav-item" data-page="kisses"><i data-lucide="mic"></i><span>پیام‌های صوتی</span></button>
+        <button type="button" class="nav-item" data-page="songs"><i data-lucide="music"></i><span>موسیقی</span></button>
+        <button type="button" class="nav-item" data-page="affection"><i data-lucide="heart"></i><span>بغل و بوس</span></button>
+        <button type="button" class="nav-item" data-page="wheels"><i data-lucide="disc"></i><span>گردونه انتخاب</span></button>
+        <button type="button" class="nav-item" data-page="safe"><i data-lucide="message-circle-heart"></i><span>حرف‌های مهم</span></button>
+        <button type="button" class="nav-item" data-page="jokes"><i data-lucide="laugh"></i><span>شوخی‌ها و خاطره‌های بامزه</span></button>
+        <button type="button" class="nav-item" data-page="challenges"><i data-lucide="flame"></i><span>چالش‌های دونفره</span></button>
+        <button type="button" class="nav-item" data-page="studyhub"><i data-lucide="book-open"></i><span>درس و برنامه‌ها</span></button>
+        <button type="button" class="nav-item" data-page="reminders"><i data-lucide="bell-ring"></i><span>یادآورها</span></button>
+        <button type="button" class="nav-item" data-page="period"><i data-lucide="calendar-heart"></i><span>تایم پریودی</span></button>
+        <button type="button" class="nav-item" data-page="health"><i data-lucide="activity"></i><span>سلامتی و عادت‌ها</span></button>
+        <button type="button" class="nav-item" data-page="private"><i data-lucide="moon"></i><span>خواب، آب و حال روز</span></button>
+        <button type="button" class="nav-item" data-page="achievements"><i data-lucide="trophy"></i><span>موفقیت‌ها</span></button>
+        <button type="button" class="nav-item" data-page="promises"><i data-lucide="gem"></i><span>قول‌ها و توافق‌ها</span></button>
+        <button type="button" class="nav-item" data-page="gifts"><i data-lucide="gift"></i><span>ایده‌های هدیه</span></button>
+        <button type="button" class="nav-item" data-page="dreams"><i data-lucide="cloud-sun"></i><span>هدف‌ها و ایده‌ها</span></button>
+        <button type="button" class="nav-item" data-page="countdowns"><i data-lucide="timer"></i><span>شمارش معکوس</span></button>
+        <button type="button" class="nav-item" data-page="activity"><i data-lucide="history"></i><span>فعالیت‌ها</span></button>
+        <button type="button" class="nav-item" data-page="plans"><i data-lucide="calendar-check"></i><span>برنامه‌ها و سالگرد</span></button>
+        <button type="button" class="nav-item" data-page="food"><i data-lucide="utensils"></i><span>غذاها و دستورها</span></button>
+        <button type="button" class="nav-item" data-page="wishes"><i data-lucide="sparkles"></i><span>فهرست آرزوها</span></button>
+        <button type="button" class="nav-item" data-page="wedding"><i data-lucide="crown"></i><span>ایده‌های مراسم</span></button>
+        <button type="button" class="nav-item" data-page="about"><i data-lucide="info"></i><span>تنظیمات و پشتیبان‌گیری</span></button>
+      </nav>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-only" id="menuToggle" aria-label="باز کردن منو"><i data-lucide="menu"></i></button>
+          <h2 id="currentPage">خانه</h2>
+        </div>
+        <div class="topbar-right">
+          <div class="search-cluster">
+            <input type="search" id="globalSearchInput" placeholder="جست‌وجو در نوشته‌ها، خاطره‌ها و برنامه‌ها...">
+            <button type="button" class="small-btn" id="clearFiltersGlobalBtn">پاک کردن فیلتر</button>
+          </div>
+          <span class="user-pill" id="activeUserBadge">الان: نیایش</span>
+          <button type="button" class="icon-btn" id="privacyToggleBtn" title="محو کردن صفحه"><i data-lucide="eye-off"></i></button>
+          <button type="button" class="ghost-btn" id="lockUniverseBtn">قفل / تغییر</button>
+        </div>
+      </header>
+
+      <div class="search-results-panel" id="globalSearchResults">
+        <div class="search-results-head">
+          <strong>نتایج جستجو</strong>
+          <button type="button" class="small-btn" id="closeSearchResultsBtn">بستن</button>
+        </div>
+        <div class="stack-list" id="globalSearchList" style="margin-top:10px"></div>
+      </div>
+
+      <main class="content-area">
+        <!-- خانه -->
+        <section id="page-home" class="page active">
+          <div class="hero-card">
+            <div class="hero-main-col">
+              <div class="hero-top-row">
+                <div>
+                  <span class="eyebrow">فضای مشترک مامان بابای پناه</span>
+                  <h1>مامان بابای پناه</h1>
+                </div>
+                <div class="home-corner-photo-wrap" id="homeCornerPhotoWrap" title="عکس کودکی نیایش و آرتین">
+                  <img id="homeCornerPhoto" src="./img/photo_32062758340_x.jfif" alt="عکس کودکی نیایش و آرتین" loading="eager">
+                </div>
+              </div>
+              <p class="hero-copy">اینجا عکس‌ها، یادداشت‌ها، فیلم‌های جمعه، تاریخ‌های مهم و برنامه‌هایی رو که می‌خوایم نگه داریم جمع کردیم.</p>
+              <div class="hero-actions">
+                <button type="button" class="primary-btn" data-go="kooman">فیلم این هفته 🎬</button>
+                <button type="button" class="ghost-btn" data-go="letters">نوشتن نامه‌ها</button>
+                <button type="button" class="small-btn" id="toggleCounterSettings">تنظیم تاریخ‌ها</button>
+                <button type="button" class="small-btn" id="previewAnniversaryBtn">تست جشن ماهگرد</button>
+              </div>
+              <div class="quick-palette-bar">
+                <label class="field-label" for="homeQuickThemeSelect" style="margin:0">رنگ سایت برای آرتین:</label>
+                <select id="homeQuickThemeSelect" class="theme-palette-select">
+                  <option value="default">مشکی و صورتی (اصلی)</option>
+                  <option value="theme-red-black">قرمز و مشکی</option>
+                  <option value="theme-black-white">مشکی و سفید</option>
+                  <option value="theme-venice-merino">پالت ۱: آبی و کرم کلاسیک</option>
+                  <option value="theme-espresso-mocha">پالت ۲: قهوه‌ای گرم و اسپرسو</option>
+                  <option value="theme-burgundy-night">پالت ۳: زرشکی و مشکی شب</option>
+                  <option value="theme-cotton-mint">پالت ۴: پاستلی صورتی و نعنایی</option>
+                  <option value="theme-mob-neon">پالت ۵: سرمه‌ای نئونی و صورتی</option>
+                  <option value="theme-vampire-midnight">پالت ۶: آبی شب و ومپایری</option>
+                </select>
+              </div>
+              <div class="panel" id="counterSettingsBox" style="display:none;margin-top:12px">
+                <div class="form-grid-2">
+                  <div>
+                    <label class="field-label" for="togetherStartDate">تاریخ شروع با هم بودن</label>
+                    <input type="date" id="togetherStartDate">
+                  </div>
+                  <div>
+                    <label class="field-label" for="nextAnniversaryDate">تاریخ ماهگرد بعدی</label>
+                    <input type="date" id="nextAnniversaryDate">
+                  </div>
+                </div>
+                <button type="button" class="primary-btn" id="saveCounterDatesBtn" style="margin-top:10px">ذخیره تاریخ‌ها</button>
+              </div>
+            </div>
+            <div class="live-clock-box">
+              <span class="eyebrow">زمان سپری‌شده</span>
+              <div class="clock-digits" id="liveClockTimer">00:00:00</div>
+              <p class="muted" id="exactTogetherClock" style="margin-top:4px">۰ روز • ۰ ساعت • ۰ دقیقه</p>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-label">روز با هم بودن</span>
+              <div class="stat-value" id="daysTogetherCount">۰ روز با هم</div>
+              <span class="badge-red">اولین دیت: ۷ اردیبهشت ★</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">تا ماهگرد بعدی</span>
+              <div class="stat-value" id="daysToAnniversaryCount">۰ روز</div>
+              <span class="badge-red">شمارش معکوس ✦</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">خاطره‌های ثبت‌شده</span>
+              <div class="stat-value" id="memoryCount">۰</div>
+              <span class="badge-red">عکس و فیلم ⚝</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">نامه‌ها</span>
+              <div class="stat-value" id="letterCount">۰</div>
+              <span class="badge-red">یادداشت‌های کوتاه هم ثبت می‌شن</span>
+            </div>
+          </div>
+
+          <!-- کارت سریع فیلم‌های کومان هر جمعه در صفحه اصلی -->
+          <div class="panel kooman-home-card" style="margin-bottom:14px">
+            <div class="panel-head">
+              <div>
+                <span class="eyebrow">قرار جمعه‌ها 🎬</span>
+                <h3 style="margin-top:2px">فیلم‌های جمعه و یادآور</h3>
+              </div>
+              <button type="button" class="primary-btn" data-go="kooman">ثبت فیلم / تنظیم آلارم</button>
+            </div>
+            <div class="kooman-home-summary" id="homeKoomanSummary" style="margin-top:10px"></div>
+          </div>
+
+          <div class="panel" style="margin-bottom:14px">
+            <span class="eyebrow">تاریخ‌های مهم</span>
+            <div class="milestone-alert-banner" id="specialDateAlertsBox" style="margin-top:8px"></div>
+          </div>
+
+          <div class="birthday-grid" style="margin-bottom:14px">
+            <div class="birthday-card">
+              <span class="eyebrow">تولد آرتین • ۲۰ خرداد</span>
+              <h3>آرتین</h3>
+              <div class="exact-age-readout" id="artinExactAge">—</div>
+              <div class="bday-countdown-sub" id="artinBdayCountdown">—</div>
+            </div>
+            <div class="birthday-card">
+              <span class="eyebrow">تولد نیایش • ۲۳ اردیبهشت</span>
+              <h3>نیایش</h3>
+              <div class="exact-age-readout" id="niyayeshExactAge">—</div>
+              <div class="bday-countdown-sub" id="niyayeshBdayCountdown">—</div>
+            </div>
+          </div>
+
+          <div class="two-col" style="margin-bottom:14px">
+            <div class="panel">
+              <div class="panel-head">
+                <h3>آخرین خاطره‌ها</h3>
+                <button type="button" class="small-btn" data-go="memories">همه خاطره‌ها</button>
+              </div>
+              <div id="homeMemory" style="margin-top:10px"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head">
+                <h3>موارد نشان‌شده</h3>
+                <button type="button" class="small-btn" data-go="activity">فعالیت‌ها</button>
+              </div>
+              <div class="stack-list" id="pinnedHomeList" style="margin-top:10px"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h3>وضعیت و سابقه ورود</h3>
+              <span class="badge-red">زنده</span>
+            </div>
+            <div class="presence-grid" id="presenceLogList" style="margin-top:10px"></div>
+          </div>
+        </section>
+
+        <!-- فیلم‌های جمعه -->
+        <section id="page-kooman" class="page">
+          <div class="page-head">
+            <div>
+              <span class="eyebrow">هر جمعه</span>
+              <h1>فیلم‌های کومان 🎬</h1>
+            </div>
+            <div class="inline-form">
+              <button type="button" class="small-btn" id="testKoomanAlarmBtn">تست آلارم جمعه</button>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-bottom:16px">
+            <div class="panel-head">
+              <h3>آلارم هفتگی جمعه‌ها برای دیدن فیلم کومان</h3>
+              <button type="button" class="small-btn active-mode" id="toggleKoomanAlarmBtn">آلارم جمعه: روشن</button>
+            </div>
+            <p class="muted" style="margin-top:6px">در ساعت انتخاب‌شده، برای تماشای فیلم جمعه یادآور نمایش داده می‌شه.</p>
+            <div class="inline-form" style="margin-top:10px">
+              <label class="field-label" for="koomanAlarmTime" style="margin:0">ساعت آلارم جمعه:</label>
+              <input type="time" id="koomanAlarmTime" style="max-width:150px">
+              <button type="button" class="primary-btn" id="saveKoomanAlarmBtn">ذخیره ساعت آلارم</button>
+            </div>
+            <p class="muted" id="koomanAlarmStatus" style="margin-top:8px"></p>
+          </div>
+
+          <div class="panel" style="margin-bottom:16px">
+            <h3>ثبت فیلم این هفته</h3>
+            <div class="form-grid-2" style="margin-top:10px">
+              <div>
+                <label class="field-label" for="koomanTopicInput">اسم فیلم یا موضوع این هفته</label>
+                <input id="koomanTopicInput" placeholder="اسم فیلم یا قسمت...">
+              </div>
+              <div>
+                <label class="field-label" for="koomanLikedSelect">نظرمون درباره فیلم</label>
+                <select id="koomanLikedSelect">
+                  <option value="loved">خیلی دوستش داشتیم</option>
+                  <option value="okay">معمولی بود</option>
+                  <option value="disliked">نپسندیدیم</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-grid-2" style="margin-top:10px">
+              <div>
+                <label class="field-label" for="koomanDateInput">تاریخ جمعه</label>
+                <input type="date" id="koomanDateInput">
+              </div>
+              <div>
+                <label class="field-label" for="koomanWhoInput">کی ثبت کرد؟</label>
+                <select id="koomanWhoInput">
+                  <option value="نیایش">نیایش</option>
+                  <option value="آرتین">آرتین</option>
+                  <option value="هر دو با هم">هر دو با هم</option>
+                </select>
+              </div>
+            </div>
+            <textarea id="koomanReviewInput" rows="3" placeholder="نظرمون درباره فیلم؛ چه چیزی خوب بود یا چه چیزی رو نپسندیدیم؟" style="margin-top:10px"></textarea>
+            <button type="button" class="primary-btn" id="saveKoomanBtn" style="margin-top:10px">ثبت فیلم</button>
+          </div>
+
+          <div class="filter-bar">
+            <button type="button" class="filter-btn active" data-kooman-filter="all">همه فیلم‌ها</button>
+            <button type="button" class="filter-btn" data-kooman-filter="loved">دوست داشتیم ❤️</button>
+            <button type="button" class="filter-btn" data-kooman-filter="okay">بد نبود 🙂</button>
+            <button type="button" class="filter-btn" data-kooman-filter="disliked">دوست نداشتیم 👎</button>
+          </div>
+
+          <div class="cards-grid" id="koomanGrid"></div>
+        </section>
+
+        <!-- خاطره‌ها -->
+        <section id="page-memories" class="page">
+          <div class="page-head">
+            <div>
+              <span class="eyebrow">عکس‌ها و ویدئوهایی که می‌خوایم نگه داریم</span>
+              <h1>خاطره‌ها</h1>
+            </div>
+            <button type="button" class="primary-btn" id="addMemoryBtn">+ افزودن مورد</button>
+          </div>
+          <div class="filter-bar">
+            <button type="button" class="filter-btn active" data-filter="all">همه</button>
+            <button type="button" class="filter-btn" data-filter="photo">عکس‌ها</button>
+            <button type="button" class="filter-btn" data-filter="video">فیلم‌ها</button>
+            <button type="button" class="filter-btn" data-filter="starred">نشان‌شده‌ها</button>
+          </div>
+          <div class="memory-grid" id="memoryGrid"></div>
+        </section>
+
+        <!-- خط زمانی -->
+        <section id="page-story" class="page">
+          <div class="page-head">
+            <div>
+              <span class="eyebrow">اتفاق‌های مهم کنار هم</span>
+              <h1>خط زمانی</h1>
+            </div>
+            <button type="button" class="primary-btn" id="addTimelineBtn">+ افزودن اتفاق</button>
+          </div>
+          <div class="timeline" id="timeline"></div>
+        </section>
+
+        <!-- اولین‌های ما -->
+        <section id="page-firsts" class="page">
+          <div class="page-head">
+            <div>
+              <span class="eyebrow">یادت هست اولین بار...؟</span>
+              <h1>اولین‌ها</h1>
+            </div>
+          </div>
+          <div class="panel" style="margin-bottom:16px">
+            <div class="form-grid-2">
+              <input id="firstLabelInput" placeholder="عنوان اتفاق (مثلاً اولین قرار یا اولین تماس)">
+              <input id="firstDateInput" placeholder="تاریخ (اختیاری)">
+            </div>
+            <textarea id="firstNoteInput" placeholder="اگر دوست داشتید، درباره‌اش بنویسید..." style="margin-top:10px"></textarea>
+            <button type="button" class="primary-btn" id="saveFirstBtn" style="margin-top:10px">ثبت مورد</button>
+          </div>
+          <div class="cards-grid" id="firstsGrid"></div>
+        </section>
+
+        <!-- حال‌وهوای ما -->
+        <section id="page-moodalbum" class="page">
+          <div class="page-head">
+            <div>
+              <span class="eyebrow">ثبت حال‌وهوای هر روز</span>
+              <h1>حال‌وهوای امروز</h1>
+            </div>
+          </div>
+          <div class="panel" style="margin-bottom:16px">
+            <div class="form-grid-2">
+              <select id="moodAlbumWho">
+                <option value="نیایش">نیایش</option>
+                <option value="آرتین">آرتین</option>
+              </select>
+              <input id="moodAlbumVibe" placeholder="حال‌وهوات چطوره؟ (مثلاً خسته، خوشحال، بی‌حوصله)">
+            </div>
+            <input id="moodAlbumPhoto" type="file" accept="image/*" style="margin-top:10px">
+            <input id="moodAlbumPhotoUrl" placeholder="یا لینک مستقیم عکس..." style="margin-top:8px">
+            <input id="moodAlbumNote" placeholder="یه توضیح کوتاه..." style="margin-top:8px">
+            <button type="button" class="primary-btn" id="saveMoodAlbumBtn" style="margin-top:10px">ثبت در آلبوم مود</button>
+          </div>
+          <div class="memory-grid" id="moodAlbumGrid"></div>
+        </section>
+
+        <!-- عکس‌های کودکی -->
+        <section id="page-childhood" class="page">
+          <div class="page-head">
+            <div>
+              <span class="eyebrow">عکس‌های قدیمی‌تر</span>
+              <h1>عکس‌های کودکی</h1>
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="panel">
+              <div class="panel-head">
+                <h3>نیایش</h3>
+                <label class="small-btn">
+                  آپلود عکس
+                  <input type="file" id="childUploadN" accept="image/*" multiple hidden>
+                </label>
+              </div>
+              <div class="inline-form" style="margin-top:10px">
+                <input id="childUrlN" placeholder="لینک عکس بچگی نیایش...">
+                <button type="button" class="small-btn" id="addChildUrlNBtn">افزودن لینک</button>
+              </div>
+              <div class="child-gallery" id="childGalleryN" style="margin-top:12px"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head">
+                <h3>آرتین</h3>
+                <label class="small-btn">
+                  آپلود عکس
+                  <input type="file" id="childUploadA" accept="image/*" multiple hidden>
+                </label>
+              </div>
+              <div class="inline-form" style="margin-top:10px">
+                <input id="childUrlA" placeholder="لینک عکس بچگی آرتین...">
+                <button type="button" class="small-btn" id="addChildUrlABtn">افزودن لینک</button>
+              </div>
+              <div class="child-gallery" id="childGalleryA" style="margin-top:12px"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- نامه‌ها -->
+        <section id="page-letters" class="page">
+          <div class="page-head">
+            <div>
+              <span class="eyebrow">نامه‌های ذخیره‌شده</span>
+              <h1>نامه‌ها</h1>
+            </div>
+          </div>
+          <div class="letter-composer-layout" style="margin-bottom:18px">
+            <div class="panel">
+              <div class="form-grid-2" style="margin-bottom:10px">
+                <div>
+                  <label class="field-label" for="letterFrom">از طرف</label>
+                  <select id="letterFrom">
+                    <option value="نیایش">نیایش</option>
+                    <option value="آرتین">آرتین</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="letterPaperType">طرح کاغذ</label>
+                  <select id="letterPaperType">
+                    <option value="paper-lined">خط‌دار</option>
+                    <option value="paper-crimson">رز</option>
+                    <option value="paper-grid">شطرنجی</option>
+                    <option value="paper-plain">ساده</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="letterFontType">فونت نوشته</label>
+                  <select id="letterFontType">
+                    <option value="font-sans-clean">وزیرمتن</option>
+                    <option value="font-serif-note">کلاسیک</option>
+                    <option value="font-mono-note">ماشین‌تحریر</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label">رنگ جوهر</label>
+                  <div class="ink-swatches" id="letterInkSwatches">
+                    <button type="button" class="ink-btn active" data-ink="#FFFFFF" style="background:#FFFFFF"></button>
+                    <button type="button" class="ink-btn" data-ink="#FF80B4" style="background:#FF80B4"></button>
+                    <button type="button" class="ink-btn" data-ink="#FF4D9A" style="background:#FF4D9A"></button>
+                    <button type="button" class="ink-btn" data-ink="#FFD6E8" style="background:#FFD6E8"></button>
+                  </div>
+                </div>
+              </div>
+              <input id="letterTitle" placeholder="موضوع نامه‌ها..." style="margin-bottom:10px">
+              <div class="decor-bar" id="letterDecorBar" style="margin-bottom:8px">
+                <button type="button" class="decor-chip" data-insert-mark="★">★</button>
+                <button type="button" class="decor-chip" data-insert-mark="✦">✦</button>
+                <button type="button" class="decor-chip" data-insert-mark="⚝">⚝</button>
+                <button type="button" class="decor-chip" data-insert-mark="✮">✮</button>
+                <button type="button" class="small-btn" id="frameLetterMarksBtn">قاب ★✦⚝✮</button>
+              </div>
+              <div class="paper-sheet paper-lined font-sans-clean" id="letterPaperEditor">
+                <textarea id="letterBody" rows="6" placeholder="متن نامه‌ها را اینجا بنویس..."></textarea>
+              </div>
+              <div class="composer-footer" style="margin-top:10px">
+                <span class="muted" id="letterWordCounter">۰ حرف • ۰ کلمه</span>
+                <button type="button" class="primary-btn" id="saveLetterBtn">ذخیره نامه‌ها</button>
+              </div>
+            </div>
+            <div class="panel">
+              <h3>نامه‌های ارسال‌شده</h3>
+              <p class="muted" style="margin-top:4px">برای باز کردن و خواندن هر نامه، روی پاکت آن بزنید.</p>
+            </div>
+          </div>
+          <div class="envelope-grid" id="letterGrid"></div>
+        </section>
+
+        <!-- برای وقت‌های مختلف -->
+        <section id="page-openwhen" class="page">
+          <div class="page-head">
+            <div>
+              <span class="eyebrow">پیام‌هایی برای موقعیت‌های مختلف</span>
+              <h1>برای وقت‌های مختلف</h1>
+            </div>
+          </div>
+          <div class="panel" style="margin-bottom:16px">
+            <div class="form-grid-2">
+              <select id="openWhenTrigger">
+                <option value="وقتی دلت برام تنگ شد">وقتی دلت برام تنگ شد</option>
+                <option value="وقتی استرس داشتی یا خسته بودی">وقتی استرس داشتی یا خسته بودی</option>
+                <option value="وقتی خوابت نمی‌برد">وقتی خوابت نمی‌برد</option>
+                <option value="وقتی با هم قهر یا دلخور بودیم">وقتی با هم قهر یا دلخور بودیم</option>
+                <option value="وقتی نیاز داشتی بخندی">وقتی نیاز داشتی بخندی</option>
+              </select>
+              <select id="openWhenFrom">
+                <option value="نیایش">نیایش</option>
+                <option value="آرتین">آرتین</option>
+              </select>
+            </div>
+            <input id="openWhenTitle" placeholder="عنوان دلخواه (اختیاری)..." style="margin-top:10px">
+            <textarea id="openWhenBody" rows="4" placeholder="پیامی بنویس که فکر می‌کنی در آن موقعیت به درد بخوره..." style="margin-top:10px"></textarea>
+            <button type="button" class="primary-btn" id="saveOpenWhenBtn" style="margin-top:10px">ذخیره نامه‌ها</button>
+          </div>
+          <div class="cards-grid" id="openWhenGrid"></div>
+        </section>
+
+        <!-- کپسول زمان -->
+        <section id="page-capsule" class="page">
+          <div class="page-head">
+            <div>
+              <span class="eyebrow">یادداشتی برای آینده</span>
+              <h1>کپسول زمان</h1>
+            </div>
+          </div>
+          <div class="panel" style="margin-bottom:16px">
+            <div class="form-grid-2">
+              <select id="capsuleFrom">
+                <option value="نیایش">نیایش</option>
+                <option value="آرتین">آرتین</option>
+              </select>
+              <input type="date" id="capsuleUnlockDate">
+            </div>
+            <input id="capsuleTitle" placeholder="عنوان کپسول..." style="margin-top:10px">
+            <textarea id="capsuleBody" rows="4" placeholder="این پیام را برای تاریخ انتخاب‌شده بنویس..." style="margin-top:10px"></textarea>
+            <button type="button" class="primary-btn" id="saveCapsuleBtn" style="margin-top:10px">ذخیره تا تاریخ انتخاب‌شده</button>
+          </div>
+          <div class="cards-grid" id="capsuleGrid"></div>
+        </section>
+
+        <!-- پیام‌های صوتی -->
+        <section id="page-kisses" class="page">
+          <div class="page-head">
+            <div>
+              <span class="eyebrow">ضبط و نگهداری پیام صوتی</span>
+              <h1>پیام‌های صوتی</h1>
+            </div>
+          </div>
+          <div class="panel" style="margin-bottom:16px">
+            <div class="form-grid-2">
+              <select id="kissSender">
+                <option value="نیایش">نیایش</option>
+                <option value="آرتین">آرتین</option>
+              </select>
+              <input id="kissTitle" placeholder="عنوان پیام صوتی...">
+            </div>
+            <div class="recorder-controls" style="margin-top:12px">
+              <button type="button" class="primary-btn" id="recordKissBtn">ضبط ویس</button>
+              <button type="button" class="ghost-btn" id="stopKissBtn" style="display:none">توقف و ذخیره</button>
+              <span class="muted" id="kissRecordStatus">آماده ضبط</span>
+            </div>
+          </div>
+          <div class="cards-grid" id="kissGrid"></div>
+        </section>
+
+        <!-- موسیقی -->
+        <section id="page-songs" class="page">
+          <div class="page-head">
+            <div>
+              <span class="eyebrow">آهنگ‌هایی که اضافه می‌کنیم</span>
+              <h1>موسیقی</h1>
+            </div>
+            <button type="button" class="small-btn" id="togglePlaylistRepeatBtn">پخش تکراری</button>
+          </div>
+          <div class="panel" style="margin-bottom:16px">
+            <div class="form-grid-2">
+              <input id="favSongTitle" placeholder="اسم آهنگ و خواننده...">
+              <select id="favSongMood">
+                <option value="عاشقانه">عاشقانه</option>
+                <option value="آخر شب">آخر شب</option>
+                <option value="شاد">شاد</option>
+                <option value="آرام">آرام</option>
+              </select>
+            </div>
+            <div class="form-grid-2" style="margin-top:10px">
+              <input id="favSongLink" placeholder="لینک مستقیم فایل صوتی (اختیاری)">
+              <input type="file" id="favSongFile" accept="audio/*">
+            </div>
+            <textarea id="favSongLyrics" rows="3" placeholder="یادداشت یا توضیح درباره آهنگ..." style="margin-top:10px"></textarea>
+            <button type="button" class="primary-btn" id="saveFavSongBtn" style="margin-top:10px">اضافه کردن آهنگ</button>
+          </div>
+          <div class="filter-bar">
+            <button type="button" class="filter-btn active" data-song-mood="all">همه مودها</button>
+            <button type="button" class="filter-btn" data-song-mood="عاشقانه">عاشقانه</button>
+            <button type="button" class="filter-btn" data-song-mood="آخر شب">آخر شب</button>
+            <button type="button" class="filter-btn" data-song-mood="شاد">شاد</button>
+            <button type="button" class="filter-btn" data-song-mood="آرام">آرام</button>
+          </div>
+          <div class="playlist-stack" id="favSongGrid"></div>
+        </section>
+
+        <!-- بغل و بوس -->
+        <section id="page-affection" class="page">
+          <div class="page-head">
+            <div>
+              <span class="eyebrow">ارسال پیام محبت‌آمیز</span>
+              <h1>بغل و بوس</h1>
+            </div>
+            <div class="affection-counters" id="affectionCounters"></div>
+          </div>
+          <div class="embrace-stage" style="margin-bottom:16px">
+            <span class="eyebrow" id="embraceStageEyebrow">ثبت بغل و بوس</span>
+            <h2 id="embraceStageTitle" style="margin-top:4px">از اینجا می‌تونی یک بغل یا بوس مجازی بفرستی.</h2>
+            <p class="muted" id="embraceStageDesc" style="margin-top:6px">مواردی که می‌فرستید در فهرست پایین ذخیره می‌شن.</p>
+          </div>
+          <div class="two-col" style="margin-bottom:16px">
+            <div class="panel">
+              <h3>فرستادن بغل</h3>
+              <div class="form-grid-2" style="margin-top:10px">
+                <select id="hugFrom">
+                  <option value="نیایش">نیایش</option>
+                  <option value="آرتین">آرتین</option>
+                </select>
+                <input id="hugNote" placeholder="توضیح بغل (اختیاری)...">
+              </div>
+              <button type="button" class="primary-btn" id="sendVirtualHugBtn" style="margin-top:10px">فرستادن بغل ★</button>
+            </div>
+            <div class="panel">
+              <h3>فرستادن بوس</h3>
+              <div class="form-grid-2" style="margin-top:10px">
+                <select id="kissAffFrom">
+                  <option value="نیایش">نیایش</option>
+                  <option value="آرتین">آرتین</option>
+                </select>
+                <input id="kissAffNote" placeholder="توضیح بوس (اختیاری)...">
+              </div>
+              <button type="button" class="primary-btn" id="sendVirtualKissBtn" style="margin-top:10px">فرستادن بوس ✦</button>
+            </div>
+          </div>
+          <div class="panel" style="margin-bottom:16px">
+            <h3>یادآور بعد از آشتی</h3>
+            <div class="inline-form" style="margin-top:10px">
+              <input id="makeupNoteInput" placeholder="متن یادآور...">
+              <button type="button" class="primary-btn" id="setMakeupReminderBtn">ثبت یادآور</button>
+              <button type="button" class="ghost-btn" id="completeMakeupReminderBtn">انجام شد</button>
+            </div>
+            <p class="muted" id="makeupReminderStatus" style="margin-top:10px"></p>
+          </div>
+          <div id="affectionLogGrid"></div>
+        </section>
+
+        <!-- گردونه انتخاب -->
+        <section id="page-wheels" class="page">
+          <div class="page-head">
+            <div>
+              <span class="eyebrow">برای وقت‌هایی که تصمیم‌گیری سخت می‌شه</span>
+              <h1>گردونه انتخاب</h1>
+            </div>
+          </div>
+          <div class="wheel-layout">
+            <div class="panel" style="text-align:center">
+              <div class="wheel-stage">
+                <div class="wheel-pointer"></div>
+                <div class="wheel-disc" id="apologyWheelDisc"></div>
+                <div class="wheel-center-cap">★</div>
+              </div>
+              <div class="hero-actions" style="justify-content:center;margin-top:16px">
+                <button type="button" class="primary-btn" id="spinApologyWheelBtn">چرخاندن گردونه</button>
+                <button type="button" class="ghost-btn" id="instantApologyPickBtn">انتخاب تصادفی</button>
+              </div>
+            </div>
+            <div class="panel">
+              <span class="eyebrow">نتیجه انتخاب</span>
+              <h2 id="apologyWheelResult" style="margin-top:6px">گردونه را بچرخانید</h2>
+              <p class="muted" id="apologyWheelSub" style="margin-top:4px"></p>
+              <div class="wheel-history" id="apologyWheelHistory" style="margin-top:14px"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- حرف‌های مهم -->
+        <section id="page-safe" class="page">
+          <div class="page-head">
+            <div>
+              <span class="eyebrow">برای نوشتن حرف‌های مهم</span>
+              <h1>حرف‌های مهم</h1>
+            </div>
+          </div>
+          <div class="panel" style="margin-bottom:16px">
+            <div class="inline-form">
+              <select id="safeMoodType" style="max-width:200px">
+                <option value="درد دل">درد دل</option>
+                <option value="قهر / دلخوری">قهر / دلخوری</option>
+                <option value="نیاز به دلداری">نیاز به دلداری</option>
+              </select>
+              <span class="user-pill" id="safeAuthorPreview">نیایش</span>
+            </div>
+            <textarea id="safeBody" rows="4" placeholder="هر چیزی را که می‌خواهی ثبت کنی، اینجا بنویس..." style="margin-top:10px"></textarea>
+            <button type="button" class="primary-btn" id="saveSafeBtn" style="margin-top:10px">ذخیره یادداشت</button>
+          </div>
+          <div class="stack-list" id="safeNotes"></div>
+        </section>
+
+        <!-- شوخی‌ها و خاطره‌های بامزه -->
+        <section id="page-jokes" class="page">
+          <div class="page-head">
+            <div>
+              <span class="eyebrow">چیزهایی که خندیدیم و یادمون مونده</span>
+              <h1>شوخی‌ها و خاطره‌های بامزه</h1>
+            </div>
+          </div>
+          <div class="panel" style="margin-bottom:16px">
+            <div class="form-grid-2">
+              <select id="jokePerson">
+                <option value="نیایش">نیایش</option>
+                <option value="آرتین">آرتین</option>
+              </select>
+              <select id="jokeTag">
+                <option value="شوخی خودمون">شوخی خودمون</option>
+                <option value="سوتی خنده‌دار">سوتی خنده‌دار</option>
+                <option value="تیکه ماندگار">تیکه ماندگار</option>
+              </select>
+            </div>
+            <textarea id="jokeText" rows="3" placeholder="چه اتفاقی افتاد یا چه حرفی زده شد؟" style="margin-top:10px"></textarea>
+            <button type="button" class="primary-btn" id="saveJokeBtn" style="margin-top:10px">ذخیره در آرشیو</button>
+          </div>
+          <div class="cards-grid" id="jokesGrid"></div>
+        </section>
+
+        <!-- چالش‌های دونفره -->
+        <section id="page-challenges" class="page">
+          <div class="page-head">
+            <div>
+              <span class="eyebrow">ایده‌هایی برای وقت‌گذرونی</span>
+              <h1>چالش‌های دونفره</h1>
+            </div>
+            <button type="button" class="primary-btn" id="pickRandomChallengeBtn">انتخاب یک چالش</button>
+          </div>
+          <div class="panel">
+            <div class="inline-form" style="margin-bottom:14px">
+              <input id="challengeInput" placeholder="یک چالش یا فعالیت اضافه کنید...">
+              <button type="button" class="primary-btn" id="addChallengeBtn">اضافه کن</button>
+            </div>
+            <div class="checklist" id="challengesList"></div>
+          </div>
+        </section>
+
+        <!-- درس و برنامه‌ها -->
+        <section id="page-studyhub" class="page">
+          <div class="page-head">
+            <div>
+              <span class="eyebrow">پیگیری درس و برنامه‌ها</span>
+              <h1>درس و برنامه‌ها</h1>
+            </div>
+          </div>
+          <div class="panel" style="margin-bottom:16px">
+            <div class="panel-head">
+              <h3>هدف روزانه تست</h3>
+              <div class="inline-form">
+                <input type="number" id="dailyTestGoalInput" min="1" style="width:90px">
+                <button type="button" class="small-btn" id="saveTestGoalBtn">ذخیره هدف</button>
+              </div>
+            </div>
+            <div class="progress-track" style="margin-top:12px">
+              <div class="progress-fill" id="testGoalProgressFill" style="width:0%"></div>
+            </div>
+            <p class="muted" id="testGoalStatusText" style="margin-top:8px">۰ / ۵۰ تست امروز (۰٪)</p>
+            <div class="milestone-alert-banner" id="weeklyStudyDigestBox" style="margin-top:12px"></div>
+          </div>
+
+          <div class="two-col" style="margin-bottom:16px">
+            <div class="panel">
+              <h3>ثبت تعداد تست و صفحه</h3>
+              <div class="form-grid-2" style="margin-top:10px">
+                <input type="number" id="testCountInput" min="0" placeholder="تعداد تست...">
+                <input type="number" id="pagesCountInput" min="0" placeholder="تعداد صفحه...">
+              </div>
+              <input id="studySubjectInput" placeholder="درس یا مبحث..." style="margin-top:10px">
+              <button type="button" class="primary-btn" id="addTestPageBtn" style="margin-top:10px">ثبت گزارش</button>
+              <div class="stack-list" id="testPageList" style="margin-top:14px"></div>
+            </div>
+            <div class="panel">
+              <h3>کلاس‌ها و کارهای روزانه</h3>
+              <div class="inline-form" style="margin-top:10px">
+                <input type="time" id="myClassTimeInput" style="max-width:140px">
+                <input id="myClassTitleInput" placeholder="کلاس یا کار روزانه...">
+                <button type="button" class="primary-btn" id="addMyScheduleBtn">افزودن</button>
+              </div>
+              <div class="checklist" id="myScheduleList" style="margin-top:14px"></div>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="panel">
+              <h3>برنامه‌های کلاس، دانشگاه و باشگاه</h3>
+              <div class="inline-form" style="margin-top:10px">
+                <select id="artinSchedType" style="max-width:120px">
+                  <option value="کلاس">کلاس</option>
+                  <option value="دانشگاه">دانشگاه</option>
+                  <option value="باشگاه">باشگاه</option>
+                </select>
+                <input id="artinSchedTimeInput" placeholder="ساعت (مثلاً ۱۷:۰۰)" style="max-width:130px">
+                <input id="artinSchedTitleInput" placeholder="عنوان...">
+                <button type="button" class="primary-btn" id="addArtinScheduleBtn">افزودن</button>
+              </div>
+              <div class="checklist" id="artinScheduleList" style="margin-top:14px"></div>
+            </div>
+            <div class="panel">
+              <h3>یادآور ساعت کلاس و درس</h3>
+              <div class="inline-form" style="margin-top:10px">
+                <input type="time" id="classReminderTime" style="max-width:135px">
+                <input id="classReminderText" placeholder="متن یادآور...">
+                <button type="button" class="primary-btn" id="addClassReminderBtn">ثبت یادآور</button>
+              </div>
+              <div class="stack-list" id="classRemindersList" style="margin-top:14px"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- یادآورها -->
+        <section id="page-reminders" class="page">
+          <div class="page-head">
+            <div>
+              <span class="eyebrow">یادآورهای تنظیم‌شده</span>
+              <h1>یادآورها</h1>
+            </div>
+            <div class="inline-form">
+              <button type="button" class="small-btn" id="enableBrowserNotifBtn">فعال‌سازی نوتیفیکیشن گوشی/مرورگر</button>
+              <button type="button" class="small-btn" id="testNotifBtn">تست آلارم</button>
+              <button type="button" class="small-btn active-mode" id="toggleRemindersMasterBtn">آلارم‌ها: روشن</button>
+            </div>
+          </div>
+          <p class="muted" id="notifPermissionStatus" style="margin-bottom:14px"></p>
+          <div class="panel" style="margin-bottom:16px">
+            <div class="inline-form">
+              <input type="time" id="reminderTimeInput" style="max-width:140px">
+              <select id="reminderTargetInput" style="max-width:160px">
+                <option value="هر دو نفر">هر دو نفر</option>
+                <option value="نیایش">نیایش</option>
+                <option value="آرتین">آرتین</option>
+              </select>
+              <input id="reminderTextInput" placeholder="متن یادآور...">
+              <button type="button" class="primary-btn" id="addReminderBtn">اضافه کردن یادآور</button>
+            </div>
+          </div>
+          <div class="stack-list" id="remindersList"></div>
+        </section>
+
+        <!-- تایم پریودی -->
+        <section id="page-period" class="page">
+          <div class="page-head">
+            <div>
+              <span class="eyebrow">ثبت تاریخ‌های پریود</span>
+              <h1>تایم پریودی</h1>
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="panel">
+              <h3>ثبت دوره</h3>
+              <div class="form-grid-2" style="margin-top:10px">
+                <div>
+                  <label class="field-label" for="cycleLength">طول دوره (روز)</label>
+                  <input type="number" id="cycleLength" value="28" min="18" max="60">
+                </div>
+                <div>
+                  <label class="field-label" for="pmsDays">بازه PMS (روز)</label>
+                  <input type="number" id="pmsDays" value="5" min="1" max="14">
+                </div>
+                <div>
+                  <label class="field-label" for="periodStart">تاریخ شروع</label>
+                  <input type="date" id="periodStart">
+                </div>
+                <div>
+                  <label class="field-label" for="periodEnd">تاریخ پایان (اختیاری)</label>
+                  <input type="date" id="periodEnd">
+                </div>
+              </div>
+              <button type="button" class="primary-btn" id="savePeriod" style="margin-top:12px">ذخیره دوره</button>
+              <div class="milestone-alert-banner" id="periodResult" style="margin-top:14px"></div>
+            </div>
+            <div class="panel">
+              <h3>دوره‌های ثبت‌شده</h3>
+              <div class="stack-list" id="periodHistory" style="margin-top:12px"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- سلامتی و عادت‌ها -->
+        <section id="page-health" class="page">
+          <div class="page-head">
+            <div>
+              <span class="eyebrow">ثبت عادت‌ها و فعالیت‌های روزانه</span>
+              <h1>سلامتی و عادت‌ها</h1>
+            </div>
+          </div>
+          <div class="three-col" style="margin-bottom:16px">
+            <div class="panel">
+              <div class="panel-head"><h3>درس خوندن</h3><span class="badge-red" id="studyTodayBadge">امروز: ۰ ثبت</span></div>
+              <input id="studyAmountInput" placeholder="مدت یا مبحث..." style="margin-top:10px">
+              <input id="studyNoteInput" placeholder="توضیح..." style="margin-top:8px">
+              <button type="button" class="primary-btn" id="saveStudyBtn" style="margin-top:10px">ثبت درس</button>
+              <div class="stack-list" id="studyLogList" style="margin-top:12px"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><h3>بازی</h3><span class="badge-red" id="gameTodayBadge">امروز: ۰ ثبت</span></div>
+              <input id="gameAmountInput" placeholder="اسم بازی و مدت زمان..." style="margin-top:10px">
+              <input id="gameNoteInput" placeholder="توضیح..." style="margin-top:8px">
+              <button type="button" class="primary-btn" id="saveGameBtn" style="margin-top:10px">ثبت گیم</button>
+              <div class="stack-list" id="gameLogList" style="margin-top:12px"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><h3>ورزش</h3><span class="badge-red" id="sportTodayBadge">امروز: ۰ ثبت</span></div>
+              <input id="sportAmountInput" placeholder="نوع ورزش و مدت..." style="margin-top:10px">
+              <input id="sportNoteInput" placeholder="توضیح..." style="margin-top:8px">
+              <button type="button" class="primary-btn" id="saveSportBtn" style="margin-top:10px">ثبت ورزش</button>
+              <div class="stack-list" id="sportLogList" style="margin-top:12px"></div>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="panel">
+              <h3>فیبر</h3>
+              <div class="form-grid-2" style="margin-top:10px">
+                <select id="fiberPerson"><option value="نیایش">نیایش</option><option value="آرتین">آرتین</option></select>
+                <input id="fiberGrams" placeholder="گرم (مثلاً ۲۵)">
+              </div>
+              <input id="fiberNotes" placeholder="خوراکی یا توضیح..." style="margin-top:8px">
+              <button type="button" class="primary-btn" id="saveFiberBtn" style="margin-top:10px">ثبت فیبر</button>
+              <div class="stack-list" id="fiberList" style="margin-top:12px"></div>
+            </div>
+            <div class="panel">
+              <h3>مواد مغذی</h3>
+              <div class="form-grid-2" style="margin-top:10px">
+                <select id="vitaminPerson"><option value="نیایش">نیایش</option><option value="آرتین">آرتین</option></select>
+                <input id="vitaminName" placeholder="مقدار یا توضیح...">
+              </div>
+              <button type="button" class="primary-btn" id="saveVitamin" style="margin-top:10px">ثبت مورد</button>
+              <div class="stack-list" id="vitaminList" style="margin-top:12px"></div>
+            </div>
+            <div class="panel">
+              <h3>دوش گرفتن</h3>
+              <div class="form-grid-2" style="margin-top:10px">
+                <select id="showerPerson"><option value="نیایش">نیایش</option><option value="آرتین">آرتین</option></select>
+                <input id="showerTime" placeholder="چه ساعتی؟ (مثلاً عصر)">
+              </div>
+              <button type="button" class="primary-btn" id="saveShower" style="margin-top:10px">ثبت دوش</button>
+              <div class="stack-list" id="showerList" style="margin-top:12px"></div>
+            </div>
+            <div class="panel">
+              <h3>حال احساسی</h3>
+              <div class="form-grid-2" style="margin-top:10px">
+                <select id="cryPerson"><option value="نیایش">نیایش</option><option value="آرتین">آرتین</option></select>
+                <select id="cryMood"><option value="احساساتی">احساساتی</option><option value="پرفشار / خسته">پرفشار / خسته</option><option value="سبک شده">سبک شده</option></select>
+              </div>
+              <input id="cryReason" placeholder="اگر مایل بودی، دلیل یا توضیح کوتاهی بنویس..." style="margin-top:8px">
+              <button type="button" class="primary-btn" id="saveCry" style="margin-top:10px">ذخیره یادداشت</button>
+              <div class="stack-list" id="cryList" style="margin-top:12px"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- خواب، آب و حال روز -->
+        <section id="page-private" class="page">
+          <div class="page-head">
+            <div>
+              <span class="eyebrow">ثبت وضعیت روزانه</span>
+              <h1>خواب، آب و حال روز</h1>
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="panel">
+              <h3>خواب</h3>
+              <div class="form-grid-2" style="margin-top:10px">
+                <div>
+                  <label class="field-label" for="bedtimeClock">ساعت خواب</label>
+                  <input type="time" id="bedtimeClock">
+                </div>
+                <div>
+                  <label class="field-label" for="sleepHours">چند ساعت خوابیدی؟</label>
+                  <input id="sleepHours" placeholder="مثلاً ۷.۵">
+                </div>
+              </div>
+              <button type="button" class="primary-btn" id="saveSleepBtn" style="margin-top:10px">ثبت خواب</button>
+              <p class="muted" id="sleepScheduleSummary" style="margin-top:10px"></p>
+            </div>
+            <div class="panel">
+              <h3>لیوان آب (هدف: ۸ لیوان)</h3>
+              <div class="water-controls" style="margin-top:10px">
+                <button type="button" class="small-btn" id="waterMinus">-</button>
+                <span class="water-count-big" id="waterCount">۰ / ۸</span>
+                <button type="button" class="small-btn" id="waterPlus">+</button>
+              </div>
+              <div class="water-cups-row" id="waterVisualBars" style="margin-top:12px"></div>
+              <p class="muted" id="waterLastTime" style="margin-top:8px"></p>
+            </div>
+            <div class="panel">
+              <h3>حال امروز</h3>
+              <select id="moodSelect" style="margin-top:10px">
+                <option value="">انتخاب مود...</option>
+                <option value="آرام">آرام</option>
+                <option value="خوشحال و پرانرژی">خوشحال و پرانرژی</option>
+                <option value="خواب‌آلود ⚝">خواب‌آلود ⚝</option>
+                <option value="با تمرکز ✮">با تمرکز ✮</option>
+                <option value="نیاز به همراهی دارم">نیاز به همراهی دارم</option>
+              </select>
+              <button type="button" class="primary-btn" id="saveMoodBtn" style="margin-top:10px">ثبت مود</button>
+              <p class="muted" id="moodTimeStamp" style="margin-top:8px"></p>
+            </div>
+            <div class="panel">
+              <h3>یادداشت کوتاه امروز</h3>
+              <textarea id="dailyNote" rows="4" placeholder="چند خط درباره امروز..." style="margin-top:10px"></textarea>
+              <button type="button" class="primary-btn" id="saveDailyBtn" style="margin-top:10px">ذخیره یادداشت</button>
+              <p class="muted" id="dailyNoteTimeStamp" style="margin-top:8px"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- موفقیت‌ها -->
+        <section id="page-achievements" class="page">
+          <div class="page-head">
+            <div>
+              <span class="eyebrow">موفقیت‌ها و پیشرفت‌ها</span>
+              <h1>موفقیت‌ها</h1>
+            </div>
+          </div>
+          <div class="panel" style="margin-bottom:16px">
+            <div class="form-grid-2">
+              <select id="achievementPerson"><option value="نیایش">نیایش</option><option value="آرتین">آرتین</option></select>
+              <input type="date" id="achievementDate">
+            </div>
+            <input id="achievementTitle" placeholder="عنوان موفقیت یا پیشرفت..." style="margin-top:10px">
+            <textarea id="achievementDescription" rows="2" placeholder="جزئیات..." style="margin-top:10px"></textarea>
+            <button type="button" class="primary-btn" id="saveAchievement" style="margin-top:10px">ثبت موفقیت</button>
+          </div>
+          <div class="filter-bar">
+            <button type="button" class="filter-btn active" data-achievement-filter="all">همه</button>
+            <button type="button" class="filter-btn" data-achievement-filter="نیایش">نیایش</button>
+            <button type="button" class="filter-btn" data-achievement-filter="آرتین">آرتین</button>
+          </div>
+          <div class="cards-grid" id="achievementGrid"></div>
+        </section>
+
+        <!-- قول‌ها و توافق‌ها -->
+        <section id="page-promises" class="page">
+          <div class="page-head">
+            <div>
+              <span class="eyebrow">مواردی که می‌خواهیم به خاطر بسپاریم</span>
+              <h1>قول‌ها و توافق‌ها</h1>
+            </div>
+          </div>
+          <div class="panel" style="margin-bottom:16px">
+            <div class="form-grid-2">
+              <select id="promiseWho">
+                <option value="قول دونفره">قول دونفره</option>
+                <option value="قول نیایش">قول نیایش</option>
+                <option value="قول آرتین">قول آرتین</option>
+              </select>
+              <input type="date" id="promiseDate">
+            </div>
+            <input id="promiseTitle" placeholder="عنوان قول..." style="margin-top:10px">
+            <textarea id="promiseBody" rows="3" placeholder="متن قول یا توافق..." style="margin-top:10px"></textarea>
+            <button type="button" class="primary-btn" id="savePromiseBtn" style="margin-top:10px">ثبت قول</button>
+          </div>
+          <div class="cards-grid" id="promiseGrid"></div>
+        </section>
+
+        <!-- ایده‌های هدیه -->
+        <section id="page-gifts" class="page">
+          <div class="page-head">
+            <div>
+              <span class="eyebrow">ایده‌هایی برای مناسبت‌ها</span>
+              <h1>ایده‌های هدیه</h1>
+            </div>
+          </div>
+          <div class="panel" style="margin-bottom:16px">
+            <div class="form-grid-2">
+              <select id="giftForSelect"><option value="برای آرتین">برای آرتین</option><option value="برای نیایش">برای نیایش</option></select>
+              <input id="giftTitleInput" placeholder="ایده هدیه یا برنامه‌ها...">
+            </div>
+            <textarea id="giftNoteInput" rows="2" placeholder="توضیح یا مناسبت..." style="margin-top:10px"></textarea>
+            <button type="button" class="primary-btn" id="saveGiftBtn" style="margin-top:10px">ذخیره ایده</button>
+          </div>
+          <div class="cards-grid" id="giftsGrid"></div>
+        </section>
+
+        <!-- هدف‌ها و ایده‌ها -->
+        <section id="page-dreams" class="page">
+          <div class="page-head">
+            <div>
+              <span class="eyebrow">چیزهایی که دوست داریم تجربه کنیم</span>
+              <h1>هدف‌ها و ایده‌ها</h1>
+            </div>
+          </div>
+          <div class="panel" style="margin-bottom:16px">
+            <input id="dreamTitleInput" placeholder="عنوان هدف یا ایده (مثلاً سفر یا خانه)">
+            <textarea id="dreamDescInput" rows="3" placeholder="برای انجامش چه برنامه‌ای داریم؟" style="margin-top:10px"></textarea>
+            <button type="button" class="primary-btn" id="saveDreamBtn" style="margin-top:10px">افزودن رویا</button>
+          </div>
+          <div class="cards-grid" id="dreamsGrid"></div>
+        </section>
+
+        <!-- شمارش معکوس -->
+        <section id="page-countdowns" class="page">
+          <div class="page-head">
+            <div>
+              <span class="eyebrow">مناسبت‌ها و تاریخ‌های پیش رو</span>
+              <h1>شمارش معکوس</h1>
+            </div>
+          </div>
+          <div class="panel" style="margin-bottom:16px">
+            <div class="form-grid-2">
+              <input id="countdownTitleInput" placeholder="عنوان مناسبت یا اتفاق...">
+              <input type="date" id="countdownDateInput">
+            </div>
+            <button type="button" class="primary-btn" id="saveCountdownBtn" style="margin-top:10px">افزودن شمارش معکوس</button>
+          </div>
+          <div class="cards-grid" id="countdownsGrid"></div>
+        </section>
+
+        <!-- فعالیت‌ها -->
+        <section id="page-activity" class="page">
+          <div class="page-head">
+            <div>
+              <span class="eyebrow">آخرین فعالیت‌ها</span>
+              <h1>فعالیت‌ها</h1>
+            </div>
+            <button type="button" class="delete-btn" id="clearActivityBtn">پاک کردن گزارش</button>
+          </div>
+          <div class="panel">
+            <div class="stack-list" id="activityLogList"></div>
+          </div>
+        </section>
+
+        <!-- برنامه‌ها و سالگرد -->
+        <section id="page-plans" class="page">
+          <div class="page-head">
+            <div>
+              <span class="eyebrow">برنامه‌های مشترک</span>
+              <h1>برنامه‌ها و سالگرد</h1>
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="panel">
+              <div class="panel-head">
+                <h3>فهرست کارهای سالگرد</h3>
+                <span class="badge-red" id="anniversaryPercent">۰٪ انجام‌شده</span>
+              </div>
+              <div class="progress-track" style="margin:10px 0 12px">
+                <div class="progress-fill" id="anniversaryProgress" style="width:0%"></div>
+              </div>
+              <div class="inline-form" style="margin-bottom:12px">
+                <input id="anniversaryInput" placeholder="یک کار برای آماده‌سازی سالگرد...">
+                <button type="button" class="primary-btn" id="addAnniversaryBtn">افزودن</button>
+              </div>
+              <div class="checklist" id="anniversaryList"></div>
+            </div>
+            <div class="panel">
+              <h3>برنامه‌ها</h3>
+              <div class="filter-bar" style="margin-top:10px">
+                <button type="button" class="filter-btn active" data-plan-owner="all">همه</button>
+                <button type="button" class="filter-btn" data-plan-owner="هر دو نفر">هر دو نفر</button>
+                <button type="button" class="filter-btn" data-plan-owner="نیایش">نیایش</button>
+                <button type="button" class="filter-btn" data-plan-owner="آرتین">آرتین</button>
+              </div>
+              <div class="inline-form" style="margin-bottom:12px">
+                <select id="planOwnerSelect" style="max-width:135px">
+                  <option value="هر دو نفر">هر دو نفر</option>
+                  <option value="نیایش">نیایش</option>
+                  <option value="آرتین">آرتین</option>
+                </select>
+                <input id="planInput" placeholder="یک برنامه یا کار اضافه کنید...">
+                <button type="button" class="primary-btn" id="addPlanBtn">افزودن</button>
+              </div>
+              <div class="checklist" id="planList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- غذاها و دستورها -->
+        <section id="page-food" class="page">
+          <div class="page-head">
+            <div>
+              <span class="eyebrow">غذاهایی که می‌خواهیم درست کنیم</span>
+              <h1>غذاها و دستورها</h1>
+            </div>
+            <button type="button" class="primary-btn" id="addFoodBtn">+ افزودن غذا</button>
+          </div>
+          <div class="cards-grid" id="foodGrid"></div>
+        </section>
+
+        <!-- فهرست آرزوها -->
+        <section id="page-wishes" class="page">
+          <div class="page-head">
+            <div>
+              <span class="eyebrow">آرزوهایی برای آینده</span>
+              <h1>فهرست آرزوها</h1>
+            </div>
+            <span class="pill-badge" id="wishTotal">۰ آرزو تو شیشه</span>
+          </div>
+          <div class="panel" style="margin-bottom:16px">
+            <div class="inline-form">
+              <input id="wishInput" placeholder="یک آرزو یا خواسته بنویس...">
+              <button type="button" class="primary-btn" id="addWishBtn">ثبت آرزو</button>
+            </div>
+          </div>
+          <div class="wish-grid" id="wishGrid"></div>
+        </section>
+
+        <!-- ایده‌های مراسم -->
+        <section id="page-wedding" class="page">
+          <div class="page-head">
+            <div>
+              <span class="eyebrow">ایده‌ها و جزئیات مراسم</span>
+              <h1>ایده‌های مراسم</h1>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="form-grid-2">
+              <div>
+                <label class="field-label" for="weddingDate">تاریخ موردنظر</label>
+                <input type="date" id="weddingDate">
+              </div>
+              <div>
+                <label class="field-label" for="weddingVenue">سبک یا محل برگزاری</label>
+                <input id="weddingVenue" placeholder="مثلاً فضای باز، ساده، شهری...">
+              </div>
+              <div>
+                <label class="field-label" for="weddingColors">رنگ‌ها</label>
+                <input id="weddingColors" placeholder="رنگ‌های موردنظر...">
+              </div>
+              <div>
+                <label class="field-label" for="weddingMessage">یه جمله کوتاه</label>
+                <input id="weddingMessage" placeholder="یک جمله یا عنوان کوتاه...">
+              </div>
+            </div>
+            <textarea id="weddingDetails" rows="4" placeholder="ایده‌ها و جزئیاتی که می‌خواهیم ثبت کنیم..." style="margin-top:12px"></textarea>
+            <div class="composer-footer" style="margin-top:12px">
+              <span class="muted" id="weddingUpdatedStamp"></span>
+              <button type="button" class="primary-btn" id="saveWeddingBtn">ذخیره یادداشت‌ها</button>
+            </div>
+          </div>
+        </section>
+<script src="./index.js"></script>
+</body>
+        <!-- تنظیمات و پشتیبان‌گیری -->
+        <section id="page-about" class="page">
+          <div class="page-head">
+            <div>
+              <span class="eyebrow">تنظیمات و پشتیبان‌گیری</span>
+              <h1>تنظیمات و پشتیبان‌گیری</h1>
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="panel">
+              <h3>نمایش و پالت رنگی آرتین</h3>
+              <div style="margin-top:12px">
+                <label class="field-label" for="themeSelect">
